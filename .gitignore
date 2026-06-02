@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Secrets / local config — never commit credentials
+.env
+.env.local
+*.key
+secrets.json
+
+# Dependencies / build
+node_modules/
+dist/
+*.zip
+
+# Logs
+*.log
+npm-debug.log*

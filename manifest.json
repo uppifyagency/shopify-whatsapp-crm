@@ -1,0 +1,68 @@
+{
+    "manifest_version": 3,
+    "name": "ShopifyCRMDash - Customer Intelligence",
+    "version": "1.1.0",
+    "description": "Dashboard avanzata di Customer Intelligence e CRM integrata in WhatsApp per Shopify",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "tabs",
+        "notifications",
+        "sidePanel",
+        "alarms"
+    ],
+    "side_panel": {
+        "default_path": "src/sidepanel/sidepanel.html"
+    },
+    "host_permissions": [
+        "https://web.whatsapp.com/*",
+        "https://*.myshopify.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background/service-worker.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://web.whatsapp.com/*"
+            ],
+            "js": [
+                "libs/chart.min.js",
+                "src/content/content.js"
+            ],
+            "css": [
+                "src/content/sidebar.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_title": "Apri ShopifyCRMDash"
+    },
+    "options_page": "src/options/options.html",
+    "icons": {
+        "16": "assets/icons/icon16.png",
+        "32": "assets/icons/icon32.png",
+        "48": "assets/icons/icon48.png",
+        "128": "assets/icons/icon128.png"
+    },
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "src/panels/*",
+                "src/utils/*",
+                "assets/*",
+                "src/content/sidebar.css",
+                "libs/chart.min.js"
+            ],
+            "matches": [
+                "https://web.whatsapp.com/*"
+            ]
+        }
+    ]
+}

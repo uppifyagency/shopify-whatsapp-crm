@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopifyCRMDash - Impostazioni</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">📊 ShopifyCRMDash</div>
+            <div class="subtitle">Platform Configuration</div>
+        </header>
+
+        <main class="main">
+            <form id="settings-form" class="form">
+                <div class="form-section">
+                    <h2>Credenziali Shopify</h2>
+                    <p class="form-description">
+                        Inserisci i dati della tua Private App Shopify per connettere l'estensione.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="store">Store Shopify</label>
+                        <input type="text" id="store" name="store" placeholder="esempio.myshopify.com" required>
+                        <small>Il dominio del tuo store (senza https://)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client-id">Client ID</label>
+                        <input type="text" id="client-id" name="clientId" placeholder="Chiave API / Client ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-secret">Client Secret</label>
+                        <input type="password" id="client-secret" name="clientSecret"
+                            placeholder="shpss_xxxxxxxxxxxxxxxx">
+                        <small>Dal tuo Shopify Dev Dashboard</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="test-btn" class="btn btn-secondary">
+                        🔗 Testa Connessione
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Salva
+                    </button>
+                </div>
+
+                <div id="status" class="status" style="display: none;"></div>
+
+                <div class="form-section form-section--dev">
+                    <h2>🛠️ Strumenti di Sviluppo</h2>
+                    <p class="form-description">
+                        Modalità demo per testare l'interfaccia senza connessione Shopify.
+                    </p>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="mockup-mode" name="mockupMode">
+                            <span class="checkbox-custom"></span>
+                            Modalità Mockup (Demo Data)
+                        </label>
+                        <small>Attiva per visualizzare dati di esempio in tutte le schermate. Nessuna connessione API
+                            richiesta.</small>
+                    </div>
+                </div>
+            </form>
+
+            <div class="help-section">
+                <h3>Come creare una Private App</h3>
+                <ol>
+                    <li>Vai su <strong>Shopify Admin</strong> → <strong>Settings</strong> → <strong>Apps</strong></li>
+                    <li>Clicca <strong>Develop apps</strong> → <strong>Create an app</strong></li>
+                    <li>Abilita gli scopes: <code>read_customers</code>, <code>read_orders</code>,
+                        <code>read_products</code>
+                    </li>
+                    <li>Clicca <strong>Install app</strong> e copia il token</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div>ShopifyCRMDash v1.0.0 Global</div>
+        </footer>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
